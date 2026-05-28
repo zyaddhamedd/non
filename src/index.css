@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-blue: #0b0f19;
+  --color-deep-purple: #1a1025;
+  --color-dream-purple: #3f2b5c;
+  --color-starlight: #e2d9f3;
+  --color-glow: rgba(138, 92, 219, 0.5);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-dark-blue);
+  color: var(--color-starlight);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.dream-gradient {
+  background: radial-gradient(circle at center, var(--color-dream-purple) 0%, var(--color-deep-purple) 50%, var(--color-dark-blue) 100%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
